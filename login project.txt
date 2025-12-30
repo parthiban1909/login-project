@@ -1,0 +1,111 @@
+import java.util.Scanner;
+
+abstract class User {
+    private String username;
+    private String password;
+
+    
+    public User(String username, String password) {
+        this.username = username;
+        this.password = password;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+  
+    public boolean login(String inputPassword) {
+        return this.password.equals(inputPassword);
+    }
+
+    public abstract void accessLevel();
+}
+
+class Admin extends User {
+    public Admin(String username, String password) {
+        super(username, password);
+    }
+
+
+    public void accessLevel() {
+        System.out.println(">>> Role: Admin | PERMISSION: Full System Access, User Management, Data Control");
+    }
+}
+
+class Employee extends User {
+    public Employee(String username, String password) {
+        super(username, password);
+    }
+
+   
+    public void accessLevel() { 
+        System.out.println(">>> Role: Employee | PERMISSION: Sales, Profit");
+    }
+}
+
+class HR extends User {
+    public HR(String username, String password) {
+        super(username, password);
+    }
+
+   
+    public void accessLevel() {
+        System.out.println(">>> Role: HR | PERMISSION: Sales, Profit, Database Access");
+    }
+}
+
+class SecurityManager extends User {
+    public SecurityManager(String username, String password) {
+        super(username, password);
+    }
+
+   
+    public void accessLevel() {
+        System.out.println(">>> Role: SecurityManager | PERMISSION: Sales, Profit, Database Access");
+    }
+}
+
+public class RoleBasedSystem {
+    public static void main(String[] args) {
+
+        User[] database = {
+            new Admin("KK", "Admin1909"),
+            new Employee("parthi", "parthi0966"),
+            new HR("sekar", "Monika0106"),
+            new SecurityManager("Bala", "Sam0060")
+        };
+
+        Scanner scanner = new Scanner(System.in); 
+        System.out.println("------ Role Based System ------");
+        
+        System.out.print("Enter Username: ");
+        String inputUser = scanner.nextLine(); 
+
+        System.out.print("Enter Password: ");
+        String inputPassword = scanner.nextLine();
+
+        boolean found = false;
+
+        for (User user : database) {
+            if (user.getUsername().equalsIgnoreCase(inputUser)) {
+                found = true;
+
+                if (user.login(inputPassword)) {
+                    System.out.println("\nLogin Successful! Welcome, " + user.getUsername());
+                    user.accessLevel();
+                } else {
+                    System.out.println("\nError: Invalid Password. Access Denied.");
+                }
+                break;
+            }
+        }
+
+        if (!found) {
+            System.out.println("\nError: User not found.");
+        }
+
+        scanner.close();
+        System.out.println("===============================");
+    }
+}
